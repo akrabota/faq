@@ -24,6 +24,22 @@
 
         <meta name="theme-color" content="#ffffff" />
 
+        <script>
+            (() => {
+                const savedTheme = localStorage.getItem("faq-theme");
+                const prefersDark = window.matchMedia(
+                    "(prefers-color-scheme: dark)",
+                ).matches;
+                const isDark = savedTheme
+                    ? savedTheme === "dark"
+                    : prefersDark;
+                document.documentElement.classList.toggle("dark", isDark);
+                document.documentElement.style.colorScheme = isDark
+                    ? "dark"
+                    : "light";
+            })();
+        </script>
+
         <link rel="canonical" href="https://akrabota.github.io/faq/" />
 
         <!-- Open Graph / Facebook -->
@@ -96,6 +112,7 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <script>
             tailwind.config = {
+                darkMode: "class",
                 theme: {
                     extend: {
                         fontFamily: {
@@ -146,6 +163,188 @@
                 border-radius: 0.25rem;
                 font-weight: 600;
             }
+
+            body,
+            body * {
+                transition-property:
+                    background-color, border-color, color;
+                transition-duration: 200ms;
+            }
+
+            html.dark body {
+                background-color: #0b1220 !important;
+                color: #e2e8f0 !important;
+            }
+
+            html.dark body.bg-slate-50 {
+                background-color: #0b1220 !important;
+            }
+
+            html.dark [class~="bg-white"],
+            html.dark [class^="bg-white/"],
+            html.dark [class*=" bg-white/"] {
+                background-color: #111b2b !important;
+            }
+
+            html.dark [class~="bg-slate-50"],
+            html.dark [class^="bg-slate-50/"],
+            html.dark [class*=" bg-slate-50/"],
+            html.dark [class~="bg-slate-100"],
+            html.dark [class^="bg-slate-100/"],
+            html.dark [class*=" bg-slate-100/"] {
+                background-color: #182437 !important;
+            }
+
+            html.dark [class~="bg-slate-200"],
+            html.dark [class^="bg-slate-200/"],
+            html.dark [class*=" bg-slate-200/"],
+            html.dark [class~="bg-slate-300"],
+            html.dark [class^="bg-slate-300/"],
+            html.dark [class*=" bg-slate-300/"] {
+                background-color: #26354a !important;
+            }
+
+            html.dark [class~="bg-slate-800"],
+            html.dark [class~="bg-slate-900"] {
+                background-color: #334155 !important;
+            }
+
+            html.dark [class~="bg-brand-50"],
+            html.dark [class^="bg-brand-50/"],
+            html.dark [class*=" bg-brand-50/"],
+            html.dark [class~="bg-brand-100"] {
+                background-color: #142c43 !important;
+            }
+
+            html.dark [class~="bg-amber-50"],
+            html.dark [class~="bg-amber-100"] {
+                background-color: #3a2b17 !important;
+            }
+
+            html.dark [class~="bg-emerald-50"],
+            html.dark [class~="bg-emerald-100"] {
+                background-color: #12352f !important;
+            }
+
+            html.dark [class~="bg-indigo-50"],
+            html.dark [class~="bg-indigo-100"] {
+                background-color: #29264b !important;
+            }
+
+            html.dark [class~="border-slate-100"],
+            html.dark [class^="border-slate-100/"],
+            html.dark [class*=" border-slate-100/"],
+            html.dark [class~="border-slate-200"],
+            html.dark [class^="border-slate-200/"],
+            html.dark [class*=" border-slate-200/"],
+            html.dark [class~="border-slate-300"],
+            html.dark [class^="border-slate-300/"],
+            html.dark [class*=" border-slate-300/"] {
+                border-color: #334155 !important;
+            }
+
+            html.dark [class~="border-brand-200"],
+            html.dark [class^="border-brand-200/"],
+            html.dark [class*=" border-brand-200/"] {
+                border-color: #285276 !important;
+            }
+
+            html.dark [class~="border-amber-200"],
+            html.dark [class^="border-amber-200/"],
+            html.dark [class*=" border-amber-200/"] {
+                border-color: #775422 !important;
+            }
+
+            html.dark [class~="border-emerald-200"],
+            html.dark [class^="border-emerald-200/"],
+            html.dark [class*=" border-emerald-200/"] {
+                border-color: #236657 !important;
+            }
+
+            html.dark [class~="border-indigo-200"],
+            html.dark [class^="border-indigo-200/"],
+            html.dark [class*=" border-indigo-200/"] {
+                border-color: #4a4780 !important;
+            }
+
+            html.dark [class~="text-slate-900"],
+            html.dark [class~="text-slate-850"],
+            html.dark [class~="text-slate-800"] {
+                color: #f1f5f9 !important;
+            }
+
+            html.dark [class~="text-slate-700"],
+            html.dark [class~="text-slate-600"] {
+                color: #cbd5e1 !important;
+            }
+
+            html.dark [class~="text-slate-500"],
+            html.dark [class~="text-slate-400"],
+            html.dark [class~="text-slate-300"] {
+                color: #94a3b8 !important;
+            }
+
+            html.dark [class~="text-brand-900"],
+            html.dark [class~="text-brand-700"],
+            html.dark [class~="text-brand-600"] {
+                color: #7dd3fc !important;
+            }
+
+            html.dark [class~="text-amber-700"],
+            html.dark [class~="text-amber-600"],
+            html.dark [class~="text-amber-500"] {
+                color: #fcd34d !important;
+            }
+
+            html.dark [class~="text-emerald-700"],
+            html.dark [class~="text-emerald-600"],
+            html.dark [class~="text-emerald-500"] {
+                color: #6ee7b7 !important;
+            }
+
+            html.dark [class~="text-indigo-700"],
+            html.dark [class~="text-indigo-600"] {
+                color: #c4b5fd !important;
+            }
+
+            html.dark [class*="hover:bg-slate-"]:hover {
+                background-color: #26354a !important;
+            }
+
+            html.dark [class*="hover:bg-brand-"]:hover {
+                background-color: #1b3d5a !important;
+            }
+
+            html.dark [class*="hover:bg-amber-"]:hover {
+                background-color: #49371c !important;
+            }
+
+            html.dark [class*="hover:bg-emerald-"]:hover {
+                background-color: #17473d !important;
+            }
+
+            html.dark [class*="hover:text-brand-"]:hover {
+                color: #bae6fd !important;
+            }
+
+            html.dark [class*="group-hover:text-brand-"]:hover {
+                color: #bae6fd !important;
+            }
+
+            html.dark [class*="hover:text-slate-900"]:hover,
+            html.dark [class*="hover:text-slate-800"]:hover {
+                color: #f1f5f9 !important;
+            }
+
+            html.dark input,
+            html.dark select {
+                color-scheme: dark;
+            }
+
+            html.dark mark.search-highlight {
+                background-color: #854d0e;
+                color: #fef3c7;
+            }
         </style>
     </head>
     <body
@@ -157,6 +356,166 @@
             x-init="init()"
             class="min-h-screen flex flex-col"
         >
+            <nav
+                aria-label="Main navigation"
+                class="bg-white border-b border-slate-200/80"
+            >
+                <div
+                    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+                >
+                    <span
+                        class="font-display text-lg font-extrabold tracking-tight text-slate-900"
+                    >
+                        FAQ
+                    </span>
+
+                    <div class="hidden md:flex items-center gap-1">
+                        <a
+                            href="/"
+                            aria-current="page"
+                            class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-50 text-brand-700 text-sm font-semibold transition-colors"
+                        >
+                            <span>Հարցեր</span>
+                        </a>
+                        <a
+                            href="#"
+                            class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                        >
+                            <span>Վիկտորինա</span>
+                        </a>
+                    </div>
+
+                    <div class="hidden md:flex items-center">
+                        <button
+                            type="button"
+                            @click="toggleTheme()"
+                            :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                            :title="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                            class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-colors"
+                        >
+                            <i
+                                x-show="theme === 'light'"
+                                class="fa-solid fa-sun"
+                                aria-hidden="true"
+                            ></i>
+                            <i
+                                x-show="theme === 'dark'"
+                                class="fa-solid fa-moon"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        @click="openMobileNavigation()"
+                        aria-label="Open navigation menu"
+                        :aria-expanded="mobileNavigationOpen"
+                        aria-controls="mobile-navigation-drawer"
+                        class="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-colors"
+                    >
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div
+                x-show="mobileNavigationOpen"
+                x-cloak
+                @keydown.escape.window="if (mobileNavigationOpen) closeMobileNavigation()"
+                class="fixed inset-0 z-40 flex md:hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile navigation"
+            >
+                <div
+                    x-show="mobileNavigationOpen"
+                    x-transition:enter="transition-opacity ease-out duration-200"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition-opacity ease-in duration-150"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    @click="closeMobileNavigation()"
+                    class="fixed inset-0 bg-slate-950/55 backdrop-blur-[1px]"
+                    aria-hidden="true"
+                ></div>
+
+                <aside
+                    id="mobile-navigation-drawer"
+                    x-show="mobileNavigationOpen"
+                    x-transition:enter="transform transition ease-out duration-300"
+                    x-transition:enter-start="-translate-x-full"
+                    x-transition:enter-end="translate-x-0"
+                    x-transition:leave="transform transition ease-in duration-200"
+                    x-transition:leave-start="translate-x-0"
+                    x-transition:leave-end="-translate-x-full"
+                    class="relative z-10 flex flex-col w-80 max-w-[85vw] h-full bg-white border-r border-slate-200/90 shadow-2xl"
+                >
+                    <div
+                        class="px-5 py-5 flex items-center justify-between border-b border-slate-200/80"
+                    >
+                        <span
+                            class="font-display text-lg font-bold text-slate-900"
+                            >Navigation</span
+                        >
+                        <button
+                            type="button"
+                            @click="closeMobileNavigation()"
+                            aria-label="Close navigation menu"
+                            class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                        >
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <nav
+                        aria-label="Mobile navigation links"
+                        class="flex-1 px-4 py-5 space-y-2"
+                    >
+                        <a
+                            href="/"
+                            @click="closeMobileNavigation()"
+                            aria-current="page"
+                            class="flex min-h-12 items-center gap-3 px-4 py-3 rounded-xl bg-brand-50 text-brand-700 text-sm font-semibold"
+
+                            >
+                            <span>Հարցեր</span>
+                        </a>
+                        <a
+                            href="#"
+                            @click.prevent="closeMobileNavigation()"
+                            class="flex min-h-12 items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                        >
+                            <span>Վիկտորինա</span>
+                        </a>
+                    </nav>
+
+                    <div class="p-4 border-t border-slate-200/80">
+                        <button
+                            type="button"
+                            @click="toggleTheme()"
+                            :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                            class="w-full min-h-12 flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200/90 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                        >
+                            <i
+                                x-show="theme === 'light'"
+                                class="fa-solid fa-sun w-5 text-center text-amber-500"
+                                aria-hidden="true"
+                            ></i>
+                            <i
+                                x-show="theme === 'dark'"
+                                class="fa-solid fa-moon w-5 text-center text-brand-600"
+                                aria-hidden="true"
+                            ></i>
+                            <span
+                                x-text="theme === 'dark' ? 'Dark mode' : 'Light mode'"
+                            ></span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
             <!-- =========================================================
              1. COMPACT PAGE HEADING SECTION
         ========================================================== -->
@@ -264,7 +623,7 @@
                                     id="sources-drawer-title"
                                     class="font-display text-lg font-bold text-slate-900"
                                 >
-                                    Question Sources
+                                    Հարցի աղբյուրներ
                                 </h2>
                                 <template
                                     x-if="activeSourceQuestion && activeSourceQuestion.sources"
@@ -276,8 +635,7 @@
                                 </template>
                             </div>
                             <p class="mt-1 text-xs sm:text-sm text-slate-500">
-                                References and resources related to this
-                                question.
+                                Այս հարցին առնչվող հղումներ և նյութեր։
                             </p>
                         </div>
 
@@ -302,7 +660,7 @@
                                 <i
                                     class="fa-regular fa-circle-question text-brand-600"
                                 ></i>
-                                <span>Selected Question</span>
+                                <span>Ընտրված հարց</span>
                             </div>
                             <p
                                 class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug line-clamp-2"
@@ -387,14 +745,14 @@
                         class="px-5 py-3.5 sm:px-6 border-t border-slate-200/80 bg-slate-50/80 flex items-center justify-between gap-3 shrink-0"
                     >
                         <span class="text-xs text-slate-500">
-                            Opens external links in a new tab
+                            Արտաքին հղումները բացվում են նոր ներդիրում։
                         </span>
                         <button
                             type="button"
                             @click="closeSourcesDrawer()"
                             class="px-4 py-2 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
                         >
-                            Close
+                            Փակել
                         </button>
                     </div>
                 </div>
@@ -1043,6 +1401,10 @@
         <script>
             function questionsDirectoryApp() {
                 return {
+                    theme: document.documentElement.classList.contains("dark")
+                        ? "dark"
+                        : "light",
+                    mobileNavigationOpen: false,
                     searchQuery: "",
                     selectedCategory: "Բոլոր Հարցերը",
                     selectedTags: [],
@@ -3121,13 +3483,42 @@
                             if (tag) this.selectedTags = [tag];
                         }
 
-                        // Keep body scroll locked while the Question Sources drawer is open
-                        this.$watch("sourcesDrawerOpen", (isOpen) => {
-                            document.body.classList.toggle(
-                                "overflow-hidden",
-                                isOpen,
-                            );
-                        });
+                        this.$watch("sourcesDrawerOpen", () =>
+                            this.updateBodyScrollLock(),
+                        );
+                        this.$watch("mobileNavigationOpen", () =>
+                            this.updateBodyScrollLock(),
+                        );
+                        this.updateBodyScrollLock();
+                    },
+
+                    toggleTheme() {
+                        this.theme =
+                            this.theme === "dark" ? "light" : "dark";
+                        document.documentElement.classList.toggle(
+                            "dark",
+                            this.theme === "dark",
+                        );
+                        document.documentElement.style.colorScheme =
+                            this.theme;
+                        localStorage.setItem("faq-theme", this.theme);
+                    },
+
+                    openMobileNavigation() {
+                        this.closeSourcesDrawer();
+                        this.mobileNavigationOpen = true;
+                    },
+
+                    closeMobileNavigation() {
+                        this.mobileNavigationOpen = false;
+                    },
+
+                    updateBodyScrollLock() {
+                        document.body.classList.toggle(
+                            "overflow-hidden",
+                            this.sourcesDrawerOpen ||
+                                this.mobileNavigationOpen,
+                        );
                     },
 
                     // Combined Filtering (Category + Multiple Tags with AND logic + Live Search) & Sorting
@@ -3247,6 +3638,7 @@
                             question.sources.length === 0
                         )
                             return;
+                        this.closeMobileNavigation();
                         this.activeSourceQuestion = question;
                         this.sourcesDrawerOpen = true;
                         this.$nextTick(() => {
